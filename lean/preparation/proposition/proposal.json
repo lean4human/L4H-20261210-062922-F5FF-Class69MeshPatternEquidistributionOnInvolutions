@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_a=(12,R_a)$ for $a\\in\\{0,1,2,3\\}$ be the four mesh patterns of Class 69, in the order given in Conjecture 1. Each cell is indexed by its lower-left corner.\n\n$$\n\\begin{aligned}\nR_0 &= \\{(1,2),(1,1),(2,1),(0,0)\\},\\\\\nR_1 &= \\{(2,2),(0,1),(1,1),(1,0)\\},\\\\\nR_2 &= \\{(0,2),(1,1),(2,1),(1,0)\\},\\\\\nR_3 &= \\{(1,2),(0,1),(1,1),(2,0)\\}.\n\\end{aligned}\n$$",
+      "id": "pattern-data",
+      "lean_fragment": "def Class69InvolutionTarget.R : Fin 4 → Finset (ℕ × ℕ) := fun a =>\n  match a.1 with\n  | 0 => {(1, 2), (1, 1), (2, 1), (0, 0)}\n  | 1 => {(2, 2), (0, 1), (1, 1), (1, 0)}\n  | 2 => {(0, 2), (1, 1), (2, 1), (1, 0)}\n  | _ => {(1, 2), (0, 1), (1, 1), (2, 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a permutation $\\sigma\\in S_n$, an occurrence of $P_a$ is a pair of positions $i<j$ with $\\sigma(i)<\\sigma(j)$.",
+      "id": "increasing-pair",
+      "lean_fragment": "i < j ∧ σ i < σ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every other position $r$, the cell indexed by the number of selected positions to the left of $r$ and the number of selected values below $\\sigma(r)$ must lie outside $R_a$.",
+      "id": "empty-shaded-cells",
+      "lean_fragment": "def Class69InvolutionTarget.box {n : ℕ} (σ : Equiv.Perm (Fin n))\n    (i j r : Fin n) : ℕ × ℕ :=\n  ((if i < r then 1 else 0) + (if j < r then 1 else 0),\n    (if σ i < σ r then 1 else 0) + (if σ j < σ r then 1 else 0))\n\n/-- An occurrence is an increasing pair with no other point in a shaded cell. -/\ndef Class69InvolutionTarget.IsOccurrence {n : ℕ} (R : Finset (ℕ × ℕ))\n    (σ : Equiv.Perm (Fin n)) (i j : Fin n) : Prop :=\n  i < j ∧ σ i < σ j ∧ ∀ r, r ≠ i → r ≠ j → Class69InvolutionTarget.box σ i j r ∉ R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ and $k$ are nonnegative integers. $S_n$ is the set of permutations of $\\{1,\\ldots,n\\}$, including the empty permutation for $n=0$. An involution is a permutation $\\sigma$ with $\\sigma^2=\\mathrm{id}$, so fixed points are allowed. The case $k=0$ counts avoiders.",
+      "id": "involution-carrier",
+      "lean_fragment": "((Finset.univ : Finset (Equiv.Perm (Fin n))).filter\n      fun σ => σ * σ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_{n,k}(a)$ count the involutions in $S_n$ with exactly $k$ occurrences of $P_a$.",
+      "id": "exact-occurrences",
+      "lean_fragment": "def Class69InvolutionTarget.occ {n : ℕ} (R : Finset (ℕ × ℕ))\n    (σ : Equiv.Perm (Fin n)) : ℕ := by\n  letI : DecidablePred (fun p : Fin n × Fin n =>\n      Class69InvolutionTarget.IsOccurrence R σ p.1 p.2) := fun p => by\n    unfold Class69InvolutionTarget.IsOccurrence\n    infer_instance\n  exact (((Finset.univ : Finset (Fin n)) ×ˢ (Finset.univ : Finset (Fin n))).filter\n    fun p : Fin n × Fin n => Class69InvolutionTarget.IsOccurrence R σ p.1 p.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $N_{n,k}(a)=N_{n,k}(b)$ for every $n,k\\ge 0$ and every $a,b\\in\\{0,1,2,3\\}$?",
+      "id": "universal-equidistribution",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, ∀ a b : Fin 4,\n    ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter\n      fun σ => σ * σ = 1 ∧ Class69InvolutionTarget.occ (Class69InvolutionTarget.R a) σ = k).card =\n    ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter\n      fun σ => σ * σ = 1 ∧ Class69InvolutionTarget.occ (Class69InvolutionTarget.R b) σ = k).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47e40ac9cde00552c28e7285e84ece22bc5f9def",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target spells out the four shaded-cell sets in paper order and states equality of the two exact occurrence-count fibers for every length, count and pair of patterns.",
+      "credit": "The paper attributes Conjecture 1 to Qi Fang, Shishuo Fu, Sergey Kitaev, Haijun Li, Xinyu Su and Ziyao Sun. TrureTuring supplies the later formal refutation. Zhang and Zhao settle the unrestricted Class 69 equality in their Theorem 1.1.",
+      "motivation": "Fang, Fu, Kitaev, Li, Su and Sun ask whether the four Class 69 mesh patterns have the same occurrence-count distributions when the counting set is restricted to involutions.",
+      "statement": "Let $P_a=(12,R_a)$ for $a\\in\\{0,1,2,3\\}$ be the four mesh patterns of Class 69, in the order given in Conjecture 1. Each cell is indexed by its lower-left corner.\n\n$$\n\\begin{aligned}\nR_0 &= \\{(1,2),(1,1),(2,1),(0,0)\\},\\\\\nR_1 &= \\{(2,2),(0,1),(1,1),(1,0)\\},\\\\\nR_2 &= \\{(0,2),(1,1),(2,1),(1,0)\\},\\\\\nR_3 &= \\{(1,2),(0,1),(1,1),(2,0)\\}.\n\\end{aligned}\n$$\n\nIn a permutation $\\sigma\\in S_n$, an occurrence of $P_a$ is a pair of positions $i<j$ with $\\sigma(i)<\\sigma(j)$. For every other position $r$, the cell indexed by the number of selected positions to the left of $r$ and the number of selected values below $\\sigma(r)$ must lie outside $R_a$.\n\nLet $N_{n,k}(a)$ count the involutions in $S_n$ with exactly $k$ occurrences of $P_a$. Is $N_{n,k}(a)=N_{n,k}(b)$ for every $n,k\\ge 0$ and every $a,b\\in\\{0,1,2,3\\}$?",
+      "title": "Equidistribution of Class 69 mesh patterns on involutions (Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标按论文顺序明确列出四种模式的阴影格，并比较每个长度、每个确切出现次数及任意两种模式所对应的对合排列数。",
+      "credit": "原论文的猜想 1 由 Qi Fang、Shishuo Fu、Sergey Kitaev、Haijun Li、Xinyu Su 和 Ziyao Sun 提出。后续的形式化否证来自 TrureTuring。Zhang 与 Zhao 的定理 1.1 解决的是全排列上的等分布。",
+      "motivation": "原论文的猜想 1 问第 69 类的四种网格模式在限制到对合排列后，是否仍有相同的出现次数分布。",
+      "statement": "令 $P_a=(12,R_a)$（$a\\in\\{0,1,2,3\\}$）为第 69 类的四种网格模式，按猜想 1 的次序排列。每个格子用其左下角坐标标记。\n\n$$\n\\begin{aligned}\nR_0 &= \\{(1,2),(1,1),(2,1),(0,0)\\},\\\\\nR_1 &= \\{(2,2),(0,1),(1,1),(1,0)\\},\\\\\nR_2 &= \\{(0,2),(1,1),(2,1),(1,0)\\},\\\\\nR_3 &= \\{(1,2),(0,1),(1,1),(2,0)\\}.\n\\end{aligned}\n$$\n\n在排列 $\\sigma\\in S_n$ 中，$P_a$ 的一次出现由一对满足 $i<j$ 且 $\\sigma(i)<\\sigma(j)$ 的位置给出。对每个未选位置 $r$，以 $r$ 左侧的已选位置数和小于 $\\sigma(r)$ 的已选值个数为坐标，所得格子必须在 $R_a$ 之外。\n\n设 $N_{n,k}(a)$ 为 $S_n$ 中恰有 $k$ 次 $P_a$ 出现的对合排列数。对任意 $n,k\\ge 0$ 及 $a,b\\in\\{0,1,2,3\\}$，是否有 $N_{n,k}(a)=N_{n,k}(b)$？",
+      "title": "第 69 类网格模式在对合排列上的等分布（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062922-F5FF-Class69MeshPatternEquidistributionOnInvolutions",
+  "review_scope": {
+    "boundary_cases": "For n below two there can be no selected pair, and k equal to zero counts avoiders. Each natural k stays in scope, so counts at k above the number of pairs are zero.",
+    "correspondence": {
+      "conclusion": "The two cardinalities agree for every natural n and k and every ordered pair of indices a and b in Fin 4.",
+      "correspondence": "The order isomorphism from Fin n to the set of integers 1 through n preserves each strict position and value comparison. Under this relabeling the Lean filters select exactly the objects described in the manuscript.",
+      "definitions": "Apply the mesh convention of Definition 2.1 and the increasing pair convention on p. 6. The two box coordinates are the ranks of an unselected point among the two selected positions and values.",
+      "hypotheses": "The cardinalities range over all permutations of size n whose square is the identity. Fixed points and the empty permutation are included. Each counted permutation has exactly k occurrences.",
+      "reviewer": "site-review-5OQBIQjc0-ANTH2YpHFMBcKCtcfWmpzFq0tmvtYeBtk",
+      "scope": "The target formalizes the assertion of Conjecture 1 as printed in v1. That version poses the involution conjecture and separately discusses unrestricted equidistribution and unrestricted avoidance.",
+      "source_statement": "Conjecture 1 on p. 17 of arXiv:2606.14367v1 asserts equidistribution of the four patterns identified in Remark 1.3 on p. 3, with the counting domain restricted to involutions."
+    },
+    "dependencies": "The frozen code imports Mathlib.Data.Fintype.Perm and Mathlib.Data.Finset.Prod. Its Boolean-decidable finite filters encode the counts, and the fixed TrureTuring declaration supplies a disproof in a separate solution file.",
+    "domains": "The variables n and k are natural numbers, a and b lie in Fin 4, and the position and value labels lie in Fin n. This includes the order-preserving relabeling of the paper’s one-based labels.",
+    "nonvacuity": "The identity belongs to the involution domain at every length. At length two it has one occurrence of each pattern, and the transposition gives an avoider of each pattern.",
+    "preparer": "site-publication-47e40ac9cde00552c28e7285e84ece22bc5f9def",
+    "reviewer": "site-review-5OQBIQjc0-ANTH2YpHFMBcKCtcfWmpzFq0tmvtYeBtk",
+    "source_sha256": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92",
+    "target_digest": "27cc295ecbbc4cf1bfa4cba7553018a83d543e313ff8c2a5f8dc6c206163c30f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qi Fang",
+      "Shishuo Fu",
+      "Sergey Kitaev",
+      "Haijun Li",
+      "Xinyu Su",
+      "Ziyao Sun"
+    ],
+    "locator": "arXiv:2606.14367v1, Concluding remarks, Conjecture 1, p. 17 (PDF p. 17). The four Class 69 patterns also appear in Remark 1.3 on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Fang, Fu, Kitaev, Li, Su and Sun posed Conjecture 1 in the cited preprint. The TrureTuring declaration refutes the full conjecture. At length 3, two involutions avoid the first pattern and one avoids the third pattern.",
+    "revision": "47e40ac9cde00552c28e7285e84ece22bc5f9def",
+    "sha256": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92"
+  },
+  "source_digest": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92",
+  "sources": {
+    "README.md": {
+      "sha256": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Finset.Prod\n\n/-- The four sets of shaded cells in the order of Conjecture 1. -/\ndef Class69InvolutionTarget.R : Fin 4 → Finset (ℕ × ℕ) := fun a =>\n  match a.1 with\n  | 0 => {(1, 2), (1, 1), (2, 1), (0, 0)}\n  | 1 => {(2, 2), (0, 1), (1, 1), (1, 0)}\n  | 2 => {(0, 2), (1, 1), (2, 1), (1, 0)}\n  | _ => {(1, 2), (0, 1), (1, 1), (2, 0)}\n\n/-- Cell coordinates count selected positions to the left and selected values below. -/\ndef Class69InvolutionTarget.box {n : ℕ} (σ : Equiv.Perm (Fin n))\n    (i j r : Fin n) : ℕ × ℕ :=\n  ((if i < r then 1 else 0) + (if j < r then 1 else 0),\n    (if σ i < σ r then 1 else 0) + (if σ j < σ r then 1 else 0))\n\n/-- An occurrence is an increasing pair with no other point in a shaded cell. -/\ndef Class69InvolutionTarget.IsOccurrence {n : ℕ} (R : Finset (ℕ × ℕ))\n    (σ : Equiv.Perm (Fin n)) (i j : Fin n) : Prop :=\n  i < j ∧ σ i < σ j ∧ ∀ r, r ≠ i → r ≠ j → Class69InvolutionTarget.box σ i j r ∉ R\n\n/-- Count the pairs that are occurrences. -/\ndef Class69InvolutionTarget.occ {n : ℕ} (R : Finset (ℕ × ℕ))\n    (σ : Equiv.Perm (Fin n)) : ℕ := by\n  letI : DecidablePred (fun p : Fin n × Fin n =>\n      Class69InvolutionTarget.IsOccurrence R σ p.1 p.2) := fun p => by\n    unfold Class69InvolutionTarget.IsOccurrence\n    infer_instance\n  exact (((Finset.univ : Finset (Fin n)) ×ˢ (Finset.univ : Finset (Fin n))).filter\n    fun p : Fin n × Fin n => Class69InvolutionTarget.IsOccurrence R σ p.1 p.2).card\n\n/-- Conjecture 1 of arXiv:2606.14367v1, equidistribution on involutions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, ∀ a b : Fin 4,\n    ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter\n      fun σ => σ * σ = 1 ∧ Class69InvolutionTarget.occ (Class69InvolutionTarget.R a) σ = k).card =\n    ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter\n      fun σ => σ * σ = 1 ∧ Class69InvolutionTarget.occ (Class69InvolutionTarget.R b) σ = k).card\n",
+    "state": "preparing",
+    "target_digest": "27cc295ecbbc4cf1bfa4cba7553018a83d543e313ff8c2a5f8dc6c206163c30f"
+  },
+  "target_id": "proposition"
+}
