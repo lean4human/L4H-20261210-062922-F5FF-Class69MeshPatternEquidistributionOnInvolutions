@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062922-F5FF-Class69MeshPatternEquidistributionOnInvolutions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_a=(12,R_a)$ for $a\\in\\{0,1,2,3\\}$ be the four mesh patterns of Class 69, in the order given in Conjecture 1. Each cell is indexed by its lower-left corner.\n\n$$\n\\begin{aligned}\nR_0 &= \\{(1,2),(1,1),(2,1),(0,0)\\},\\\\\nR_1 &= \\{(2,2),(0,1),(1,1),(1,0)\\},\\\\\nR_2 &= \\{(0,2),(1,1),(2,1),(1,0)\\},\\\\\nR_3 &= \\{(1,2),(0,1),(1,1),(2,0)\\}.\n\\end{aligned}\n$$\n\nIn a permutation $\\sigma\\in S_n$, an occurrence of $P_a$ is a pair of positions $i<j$ with $\\sigma(i)<\\sigma(j)$. For every other position $r$, the cell indexed by the number of selected positions to the left of $r$ and the number of selected values below $\\sigma(r)$ must lie outside $R_a$.\n\nLet $N_{n,k}(a)$ count the involutions in $S_n$ with exactly $k$ occurrences of $P_a$. Is $N_{n,k}(a)=N_{n,k}(b)$ for every $n,k\\ge 0$ and every $a,b\\in\\{0,1,2,3\\}$?",
+          "title": "Equidistribution of Class 69 mesh patterns on involutions (Conjecture 1)",
+          "value": "The conjecture asks whether the Class 69 equivalence of occurrence-count distributions extends to permutations with only fixed points and transpositions."
+        },
+        "zh": {
+          "statement": "令 $P_a=(12,R_a)$（$a\\in\\{0,1,2,3\\}$）为第 69 类的四种网格模式，按猜想 1 的次序排列。每个格子用其左下角坐标标记。\n\n$$\n\\begin{aligned}\nR_0 &= \\{(1,2),(1,1),(2,1),(0,0)\\},\\\\\nR_1 &= \\{(2,2),(0,1),(1,1),(1,0)\\},\\\\\nR_2 &= \\{(0,2),(1,1),(2,1),(1,0)\\},\\\\\nR_3 &= \\{(1,2),(0,1),(1,1),(2,0)\\}.\n\\end{aligned}\n$$\n\n在排列 $\\sigma\\in S_n$ 中，$P_a$ 的一次出现由一对满足 $i<j$ 且 $\\sigma(i)<\\sigma(j)$ 的位置给出。对每个未选位置 $r$，以 $r$ 左侧的已选位置数和小于 $\\sigma(r)$ 的已选值个数为坐标，所得格子必须在 $R_a$ 之外。\n\n设 $N_{n,k}(a)$ 为 $S_n$ 中恰有 $k$ 次 $P_a$ 出现的对合排列数。对任意 $n,k\\ge 0$ 及 $a,b\\in\\{0,1,2,3\\}$，是否有 $N_{n,k}(a)=N_{n,k}(b)$？",
+          "title": "第 69 类网格模式在对合排列上的等分布（猜想 1）",
+          "value": "该猜想检验第 69 类模式出现次数的等分布是否延伸到循环长度至多为 2 的排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qi Fang",
+          "Shishuo Fu",
+          "Sergey Kitaev",
+          "Haijun Li",
+          "Xinyu Su",
+          "Ziyao Sun"
+        ],
+        "locator": "arXiv:2606.14367v1, Concluding remarks, Conjecture 1, p. 17 (PDF p. 17). The four Class 69 patterns also appear in Remark 1.3 on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Fang, Fu, Kitaev, Li, Su and Sun posed Conjecture 1 in the cited preprint. The TrureTuring declaration refutes the full conjecture. At length 3, two involutions avoid the first pattern and one avoids the third pattern.",
+        "revision": "47e40ac9cde00552c28e7285e84ece22bc5f9def",
+        "sha256": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92"
+      },
+      "state": "preparing",
+      "target_digest": "27cc295ecbbc4cf1bfa4cba7553018a83d543e313ff8c2a5f8dc6c206163c30f"
+    }
+  }
 }
