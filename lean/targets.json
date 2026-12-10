@@ -24,6 +24,30 @@
           "value": "该猜想检验第 69 类模式出现次数的等分布是否延伸到循环长度至多为 2 的排列。"
         }
       },
+      "review": {
+        "boundary_cases": "For n below two there can be no selected pair, and k equal to zero counts avoiders. Each natural k stays in scope, so counts at k above the number of pairs are zero.",
+        "correspondence": {
+          "conclusion": "The two cardinalities agree for every natural n and k and every ordered pair of indices a and b in Fin 4.",
+          "correspondence": "The order isomorphism from Fin n to the set of integers 1 through n preserves each strict position and value comparison. Under this relabeling the Lean filters select exactly the objects described in the manuscript.",
+          "definitions": "Apply the mesh convention of Definition 2.1 and the increasing pair convention on p. 6. The two box coordinates are the ranks of an unselected point among the two selected positions and values.",
+          "hypotheses": "The cardinalities range over all permutations of size n whose square is the identity. Fixed points and the empty permutation are included. Each counted permutation has exactly k occurrences.",
+          "reviewer": "site-review-5OQBIQjc0-ANTH2YpHFMBcKCtcfWmpzFq0tmvtYeBtk",
+          "scope": "The target formalizes the assertion of Conjecture 1 as printed in v1. That version poses the involution conjecture and separately discusses unrestricted equidistribution and unrestricted avoidance.",
+          "source_statement": "Conjecture 1 on p. 17 of arXiv:2606.14367v1 asserts equidistribution of the four patterns identified in Remark 1.3 on p. 3, with the counting domain restricted to involutions."
+        },
+        "dependencies": "The frozen code imports Mathlib.Data.Fintype.Perm and Mathlib.Data.Finset.Prod. Its Boolean-decidable finite filters encode the counts, and the fixed TrureTuring declaration supplies a disproof in a separate solution file.",
+        "domains": "The variables n and k are natural numbers, a and b lie in Fin 4, and the position and value labels lie in Fin n. This includes the order-preserving relabeling of the paper’s one-based labels.",
+        "evidence": {
+          "audit_sha256": "2b924d1ad1a3206fc94815d778dd0d9f99c2f97bf457cc999ef360b1e7e9b671",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a06b1d43fa9bd74a6301f902840d552f671c4a0843407390ded221714082007"
+        },
+        "nonvacuity": "The identity belongs to the involution domain at every length. At length two it has one occurrence of each pattern, and the transposition gives an avoider of each pattern.",
+        "preparer": "site-publication-47e40ac9cde00552c28e7285e84ece22bc5f9def",
+        "reviewer": "site-review-5OQBIQjc0-ANTH2YpHFMBcKCtcfWmpzFq0tmvtYeBtk",
+        "source_sha256": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92",
+        "target_digest": "27cc295ecbbc4cf1bfa4cba7553018a83d543e313ff8c2a5f8dc6c206163c30f"
+      },
       "source": {
         "authors": [
           "Qi Fang",
@@ -39,7 +63,7 @@
         "revision": "47e40ac9cde00552c28e7285e84ece22bc5f9def",
         "sha256": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27cc295ecbbc4cf1bfa4cba7553018a83d543e313ff8c2a5f8dc6c206163c30f"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The final branch represents index 3 since the preceding branches handle 0, 1 and 2 in Fin 4. The same pattern data applies when the length is zero.",
+      "clause": "pattern-data",
+      "conclusion": "The four branches of Class69InvolutionTarget.R supply exactly the respective shaded sets. The increasing pair predicate represents the common 12 component.",
+      "definitions": "Each macro marks the dots (1,1) and (2,2) and gives the four lower-left coordinates of shaded unit cells. Each coordinate pair agrees in order with the corresponding Lean branch.",
+      "dependencies": "The data uses Fin 4 and finite sets of pairs of natural numbers. The original layout convention comes from Definition 2.1 and the macro transcription in the fixed archive.",
+      "hypotheses": "The common underlying classical pattern is 12. The indices are precisely 0, 1, 2 and 3, and the shading applies to those four patterns independently of length.",
+      "nonvacuity": "All four indices occur in the domain and denote distinct sets. Each of the four sets contains the four cells printed in its source macro.",
+      "quantifiers": "Each a in Fin 4 selects one of the four diagrams, and both pattern indices in the final assertion range over this entire type.",
+      "scope_and_credit": "Fang, Fu, Kitaev, Li, Su and Sun display these patterns together in Remark 1.3 on p. 3 and in the same order in Conjecture 1 on p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths zero and one the strict position comparison has no witness. At length two it holds on the unique increasing pair of the identity.",
+      "clause": "increasing-pair",
+      "conclusion": "The conjunction in IsOccurrence requires that the selected position and value orders both increase, giving the underlying 12-pattern.",
+      "definitions": "The paper’s selected values are a = σ(i) and b = σ(j). Their positions are i and j, so the two paper inequalities are the two inequalities in Lean.",
+      "dependencies": "The comparisons use the linear order on Fin n and apply the permutation as an equivalence. The paper states the equivalent formulation using values and inverse images on p. 6.",
+      "hypotheses": "The classical component requires the strict comparisons i < j and σ(i) < σ(j). The mesh also imposes its condition on the other permutation points.",
+      "nonvacuity": "The increasing pair of the length-two identity satisfies both comparisons, and its two selected points exhaust the permutation plot.",
+      "quantifiers": "For each length and permutation, the occurrence predicate tests every candidate pair of positions in Fin n.",
+      "scope_and_credit": "Fang, Fu, Kitaev, Li, Su and Sun give the convention for occurrences of the underlying 12-pattern on p. 6, following their Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the selected pair exhausts the plot at length two, the test on other positions holds vacuously. Empty rectangles at the plot boundaries are also covered.",
+      "clause": "empty-shaded-cells",
+      "conclusion": "Membership outside R for each such point is equivalent to emptiness of every shaded cell. The universal implication in IsOccurrence imposes exactly this condition.",
+      "definitions": "The first sum of indicators counts selected positions strictly to the left of r. The second sum counts selected values strictly below σ(r). Together they identify the mesh cell.",
+      "dependencies": "The two sums use comparisons in Fin n, and IsOccurrence uses exclusion from the finite shaded set. The order relabeling from one-based positions preserves both sums.",
+      "hypotheses": "The chosen pair is increasing, and r differs from both chosen positions. Because σ is a permutation, the corresponding unselected value also differs from both chosen values.",
+      "nonvacuity": "With three positions and the length-three identity, the first two selected positions place the third point in cell (2,2). That cell is excluded by R₁ and allowed by R₀.",
+      "quantifiers": "The predicate ranges over every position r at the chosen length and applies the cell test whenever r is distinct from both selected positions.",
+      "scope_and_credit": "Definition 2.1 on p. 5 specifies the coordinates of shaded cells. The paper’s plots place the selected dots for the increasing pair at (1,1) and (2,2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permutation type has a unique element at n equal to zero. It is an involution and contributes once at k equal to zero and zero times at positive k.",
+      "clause": "involution-carrier",
+      "conclusion": "Both cardinalities count exact occurrence fibers inside the same set of involutions of the specified length.",
+      "definitions": "Permutation multiplication composes permutations and 1 is the identity. Thus σ * σ = 1 expresses that every cycle has length one or two.",
+      "dependencies": "Mathlib supplies the finite enumeration of Equiv.Perm (Fin n), its permutation group structure and the identity used in the involution test.",
+      "hypotheses": "A permutation is eligible precisely when its square is the identity. The same square condition is imposed on both sides, and fixed points satisfy it.",
+      "nonvacuity": "The identity is an involution for every n. At n equal to two the transposition is another member of the counting domain.",
+      "quantifiers": "For each n the finite enumeration ranges over every element of Equiv.Perm (Fin n), and the square filter then selects the involutions.",
+      "scope_and_credit": "The lead-in to Conjecture 1 on p. 17 explicitly identifies involutions as permutations all of whose cycles have length at most two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below two have zero occurrences. For a fixed length the occurrence count is bounded by the number of increasing position pairs, so larger k yields an empty fiber.",
+      "clause": "exact-occurrences",
+      "conclusion": "The outer filters use an exact natural-number equality to select each occurrence-count fiber. The fiber at zero consists of avoiders.",
+      "definitions": "The function occ counts the cardinality of the filtered position product. Because only i < j passes, each classical embedding is counted once when it satisfies the cell condition.",
+      "dependencies": "Finset.univ, the finite product, filter and card implement enumeration of pairs. Decidability is inferred from comparisons, finite membership and the finite quantifier.",
+      "hypotheses": "Accepted pairs satisfy IsOccurrence. A permutation included in the cardinality also passes the involution test and its occurrence count equals k.",
+      "nonvacuity": "At length two the identity has one occurrence for every shaded set, and the transposition has zero occurrences. Both count fibers therefore occur.",
+      "quantifiers": "For each permutation and shaded set the finite Cartesian product enumerates all position pairs. The outer fiber uses every fixed natural k in turn.",
+      "scope_and_credit": "Section 1 on p. 2 defines equidistribution via exact occurrence multiplicities and identifies the zero fiber with avoidance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero and avoidance cases are included. Equal pattern indices give reflexive equalities, while a counterexample at any single tuple refutes the universal assertion.",
+      "clause": "universal-equidistribution",
+      "conclusion": "The target asserts equality of the two cardinalities. This is the positive assertion of Conjecture 1 that a proof or a counterexample can settle.",
+      "definitions": "For each index the cardinality of the corresponding involution count fiber represents N_{n,k} at that index.",
+      "dependencies": "The equality uses the finite permutation enumeration and the frozen occurrence definition. The separate solution imports the fixed TrureTuring module for the negation.",
+      "hypotheses": "Both filters apply the identical involution equation and the same value of k. They use the shaded set of a and of b, respectively.",
+      "nonvacuity": "Natural lengths and occurrence counts are inhabited and contain the tuple n = 3, k = 0. The two indices 0 and 2 are both valid and compare distinct shaded sets.",
+      "quantifiers": "The proposition quantifies over every n and k in the natural numbers and every a and b in Fin 4, including equal indices and all cross-pair comparisons.",
+      "scope_and_credit": "Conjecture 1 on p. 17 belongs to the six paper authors. TrureTuring later refutes this exact assertion, and Zhang and Zhao’s Theorem 1.1 addresses the unrestricted equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a06b1d43fa9bd74a6301f902840d552f671c4a0843407390ded221714082007",
+  "repository": "lean4human/L4H-20261210-062922-F5FF-Class69MeshPatternEquidistributionOnInvolutions",
+  "reviewer_operation": "site-review-5OQBIQjc0-ANTH2YpHFMBcKCtcfWmpzFq0tmvtYeBtk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the entire frozen statement and its assumptions. The four source diagrams give the pattern data, Definition 2.1 and the p. 6 text give the mesh occurrence conditions, and the p. 2 definition of equidistribution and Conjecture 1 on p. 17 give the exact counting condition, all quantifiers and the restriction to involutions. The positive equality is the mathematical assertion posed by the authors. Its negation is the separate later TrureTuring result.",
+  "source_digest": "6ce5e73cb7ff0a3640bb11229ce5f615c35efc6cf62f075839ca975693e4be92",
+  "target_id": "proposition"
+}
